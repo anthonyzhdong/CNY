@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Band } from "@/components/Band";
 import { Illustration } from "@/components/Decoration";
+import { NewsBrowser } from "@/components/NewsBrowser";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { PillLink, Tag } from "@/components/Pill";
-import { featuredNews, news } from "@/lib/news";
+import { featuredNews, formatDate } from "@/lib/news";
 
 export const metadata: Metadata = {
   title: "News & media",
@@ -44,15 +44,18 @@ export default function Media() {
         href={`/media/${featuredNews.slug}`}
         className="mx-gutter mb-[clamp(40px,5vw,72px)] flex flex-wrap items-center gap-x-12 gap-y-6 rounded-sm bg-pink-soft p-[clamp(20px,2.4vw,32px)] hover:text-ink"
       >
-        <Photo
-          src={featuredNews.img}
-          alt="Performers swing a dragon in front of a large crowd"
-          ratio="16/10"
-          sizes="(max-width: 720px) 100vw, 720px"
-          className="w-full min-w-[min(100%,720px)] max-w-[720px] flex-[1_1_420px]"
-        />
+        {featuredNews.photos[0] && (
+          <Photo
+            src={featuredNews.photos[0].src}
+            alt={featuredNews.photos[0].alt}
+            position={featuredNews.photos[0].position}
+            ratio="16/10"
+            sizes="(max-width: 720px) 100vw, 720px"
+            className="w-full min-w-[min(100%,720px)] max-w-[720px] flex-[1_1_420px]"
+          />
+        )}
         <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 p-2">
-          <Tag className="bg-beige text-red">Latest · {featuredNews.date}</Tag>
+          <Tag className="bg-beige text-red">Latest · {formatDate(featuredNews.date)}</Tag>
           <h2 className="font-serif text-[clamp(34px,3.6vw,52px)] leading-[1.02]">{featuredNews.title}</h2>
           <p className="text-[18px] leading-[1.55] text-ink-muted">{featuredNews.summary}</p>
           <span className="text-[15px] underline underline-offset-[3px]">Read article</span>
@@ -60,26 +63,9 @@ export default function Media() {
       </Link>
 
       <Band tone="butter">
-        <ul className="mx-gutter mt-10 border-t border-ink">
-          {news.map(({ date, title, summary, img }) => (
-            <li key={title} className="border-b border-line">
-              {/* [Article links TBC] */}
-              <Link href="#" className="flex flex-wrap items-center gap-x-10 gap-y-4 py-[26px]">
-                <span className="flex-[0_0_140px] font-mono text-[13px] uppercase text-red">{date}</span>
-                <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-1.5">
-                  <h3 className="font-serif text-[30px] leading-[1.1]">{title}</h3>
-                  <p className="text-base leading-[1.5] text-ink-muted">{summary}</p>
-                </div>
-                <div className="relative aspect-[3/2] w-[180px] flex-none overflow-hidden rounded-sm">
-                  <Image src={img} alt="" fill sizes="180px" className="object-cover" />
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <NewsBrowser />
         <div className="relative mx-gutter mb-[clamp(56px,6vw,88px)] flex items-center justify-end gap-4 pt-7">
           <Illustration name="fortune-cookie" className="w-[120px] mobile:hidden" sizes="120px" bob={2} />
-          <PillLink href="#">Older posts →</PillLink>
         </div>
       </Band>
 

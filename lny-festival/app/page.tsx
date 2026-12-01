@@ -4,7 +4,7 @@ import { Band } from "@/components/Band";
 import { Glow, Illustration } from "@/components/Decoration";
 import { Photo } from "@/components/Photo";
 import { PillLink, Tag } from "@/components/Pill";
-import { featuredNews, news } from "@/lib/news";
+import { articleHref, featuredNews, formatDate, news } from "@/lib/news";
 
 
 
@@ -157,29 +157,40 @@ export default function Home() {
               href={`/media/${featuredNews.slug}`}
               className="flex min-w-0 flex-[999_1_520px] flex-col gap-[18px] rounded-sm bg-pink-soft p-[clamp(20px,2.4vw,32px)] hover:text-ink"
             >
-              <Photo
-                src={featuredNews.img}
-                alt="Performers swing a dragon in front of a large crowd"
-                ratio="16/9"
-                sizes="(max-width: 720px) 100vw, 60vw"
-              />
-              <Tag className="bg-beige text-red">Latest · {featuredNews.date}</Tag>
+              {featuredNews.photos[0] && (
+                <Photo
+                  src={featuredNews.photos[0].src}
+                  alt={featuredNews.photos[0].alt}
+                  position={featuredNews.photos[0].position}
+                  ratio="16/9"
+                  sizes="(max-width: 720px) 100vw, 60vw"
+                />
+              )}
+              <Tag className="bg-beige text-red">Latest · {formatDate(featuredNews.date)}</Tag>
               <h3 className="font-serif text-[clamp(30px,3vw,44px)] leading-[1.04]">{featuredNews.title}</h3>
               <p className="max-w-[640px] text-[17px] leading-[1.55] text-ink-muted">{featuredNews.summary}</p>
               <span className="mt-auto text-[15px] underline underline-offset-[3px]">Read article</span>
             </Link>
             <ul className="flex min-w-0 flex-[1_1_360px] flex-col">
-              {news.map(({ date, title, img }, i) => (
-                <li key={title} className="border-b border-line">
-                  {/* [Article links TBC] */}
-                  <Link href="#" className={`flex items-start gap-5 ${i === 0 ? "pb-6" : "py-6"}`}>
+              {news.slice(1, 4).map((article, i) => (
+                <li key={article.slug} className="border-b border-line">
+                  <Link href={articleHref(article)} className={`flex items-start gap-5 ${i === 0 ? "pb-6" : "py-6"}`}>
                     <span className="flex min-w-0 flex-auto flex-col gap-2">
-                      <span className="label text-red">{date}</span>
-                      <span className="font-serif text-[26px] leading-[1.1]">{title}</span>
+                      <span className="label text-red">{formatDate(article.date)}</span>
+                      <span className="font-serif text-[26px] leading-[1.1]">{article.title}</span>
                     </span>
-                    <span className="relative aspect-square w-28 flex-none overflow-hidden rounded-sm">
-                      <Image src={img} alt="" fill sizes="112px" className="object-cover" />
-                    </span>
+                    {article.photos[0] && (
+                      <span className="relative aspect-square w-28 flex-none overflow-hidden rounded-sm">
+                        <Image
+                          src={article.photos[0].src}
+                          alt=""
+                          fill
+                          sizes="112px"
+                          className="object-cover"
+                          style={{ objectPosition: article.photos[0].position }}
+                        />
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}
