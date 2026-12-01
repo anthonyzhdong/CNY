@@ -9,7 +9,7 @@ import { Photo } from "@/components/Photo";
 import { BackLink, Tag } from "@/components/Pill";
 import { RichText } from "@/components/RichText";
 import { ShareLinks } from "@/components/ShareLinks";
-import { type Article, type ArticleBlock, articleHref, formatDate, getArticle, news } from "@/lib/news";
+import { type Article, type ArticleBlock, type ArticlePhoto, articleHref, formatDate, getArticle, news } from "@/lib/news";
 import { social } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -49,7 +49,9 @@ function Title({ title, em }: { title: string; em?: string }) {
   );
 }
 
-function Block({ block }: { block: ArticleBlock }) {
+const fileName = (src: string) => src.slice(src.lastIndexOf("/") + 1);
+
+function Block({ block, photos }: { block: ArticleBlock; photos: ArticlePhoto[] }) {
   if (typeof block === "string") {
     return (
       <p>
@@ -69,6 +71,29 @@ function Block({ block }: { block: ArticleBlock }) {
           </li>
         ))}
       </ul>
+    );
+  }
+  if ("artist" in block) {
+    const photo = block.photo && photos.find((p) => fileName(p.src) === block.photo);
+    return (
+      <div className="mt-8 flex flex-col gap-8 border-t border-ink pt-10">
+        {photo && (
+          // The whole photo, centred, never cropped: these include portrait shots.
+          <Image
+            src={photo.src}
+            alt={`${block.artwork} by ${block.artist}`}
+            width={photo.width ?? 0}
+            height={photo.height ?? 0}
+            sizes="(max-width: 720px) 100vw, 700px"
+            className="mx-auto h-auto max-h-[560px] w-auto max-w-full rounded-sm"
+          />
+        )}
+        <h2 className="flex flex-col gap-1 text-[clamp(22px,2vw,26px)] font-medium leading-[1.35] text-ink">
+          <span>{block.artist}</span>
+          <span>Artwork: {block.artwork}</span>
+          <span>Location: {block.location}</span>
+        </h2>
+      </div>
     );
   }
   if ("q" in block) {
@@ -91,7 +116,9 @@ function Block({ block }: { block: ArticleBlock }) {
 async function MediaArticle({ params }: Pick<PageProps<"/media/[slug]">, "params">) {
   const article = getArticle((await params).slug);
   if (!article) notFound();
-  const [hero, ...morePhotos] = article.photos;
+  // Photos placed inside the copy (artist profiles) don't repeat as the hero or in the end gallery.
+  const inline = new Set(article.body?.flatMap((b) => (typeof b === "object" && "photo" in b && b.photo ? [b.photo] : [])));
+  const [hero, ...morePhotos] = article.photos.filter((p) => !inline.has(fileName(p.src)));
   // Only genuinely wide photos (about 3:2 or wider) get the cropped banner; squarer and portrait photos show whole.
   const heroBanner = !!hero && (!hero.width || !hero.height || hero.width / hero.height >= 1.45);
 
@@ -163,7 +190,7 @@ async function MediaArticle({ params }: Pick<PageProps<"/media/[slug]">, "params
             </aside>
 
             <div className="flex min-w-0 max-w-[700px] flex-[999_1_520px] flex-col gap-[22px] text-[19px] leading-[1.65] text-ink-soft">
-              {article.body?.map((block, i) => <Block key={i} block={block} />)}
+              {article.body?.map((block, i) => <Block key={i} block={block} photos={article.photos} />)}
               {article.contact && (
                 <div className="mt-4 flex flex-col gap-2 rounded-sm bg-white px-6 py-[22px] text-base leading-[1.5]">
                   <strong className="font-medium">Media enquiries</strong>

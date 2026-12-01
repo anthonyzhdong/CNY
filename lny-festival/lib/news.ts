@@ -20,13 +20,16 @@ export type ArticlePhoto = {
  * - `{ q }` is an interview question
  * - `{ list }` is a bulleted list
  * - `{ quote, cite }` is a highlighted pull quote
+ * - `{ artist, artwork, location, photo? }` starts an artist profile: a rule, the photo, then the three lines in bold.
+ *   `photo` is a filename in the article's photo folder; it's shown here instead of in the hero or end gallery.
  */
 export type ArticleBlock =
   | string
   | { h2: string }
   | { q: string }
   | { list: string[] }
-  | { quote: string; cite: string };
+  | { quote: string; cite: string }
+  | { artist: string; artwork: string; location: string; photo?: string };
 
 export type Article = {
   slug: string;
@@ -1266,8 +1269,7 @@ const articles: Article[] = [
       "Organisers of Wellington’s Chinese New Year Festival have added an exciting new component to the 2021 festival. The Chinese New Year Zodiac Art Trail is an installation of specially commissioned artworks by locally and internationally based artists around Wellington’s CBD.",
       "Supported by Asia New Zealand and Wellington City Council, the Chinese New Year Zodiac Art Trail features 12 artworks across discoverable sites in Wellington’s CBD and waterfront.",
       "We chatted with four of the exhibiting artists.",
-      { h2: "T-Wei — The Sheep" },
-      "Artwork: The Sheep · Location: The New Zealand Portrait Gallery",
+      { artist: "T-Wei", artwork: "The Sheep", location: "The New Zealand Portrait Gallery", photo: "Sheep_TienWeiHee.jpg" },
       "T-Wei is a born and raised Wellingtonian. His distinctive illustrations have been plastered on Garage Project cans, across Wellington’s buildings, and in video games. A self-professed nerd, he takes inspiration from vintage cartoons and bootleg toys. His latest work is inspired by the Sheep Zodiac and is displayed on the New Zealand Portrait Gallery as part of the Chinese New Year Zodiac Art Trail.",
       { q: "Hi T, thanks for meeting with me. You were commissioned to do the sheep installation on the New Zealand Portrait Gallery for the Chinese New Year Zodiac Trail. What’s your Zodiac?" },
       "I’m a snake.",
@@ -1301,8 +1303,7 @@ const articles: Article[] = [
       "There’s this crazy scene of collectors in the States, so I might make some pins out of the sheep.",
       { q: "That would be cute. It’s been lovely meeting you, thank you for your time." },
       "Awesome. No worries!",
-      { h2: "Jade Townsend — The Rabbit" },
-      "Artwork: The Rabbit · Location: Te Ngakau Civic Square",
+      { artist: "Jade Townsend", artwork: "The Rabbit", location: "Te Ngakau Civic Square", photo: "Rabbit_Jade Townsend.jpeg" },
       "Jade Townsend is a visual artist based in Tamaki Makaurau/Auckland. Her practice has taken her around the world and her work is strongly informed by cultural connection and disconnection, particularly inspired by her own Māori and Pākehā heritage. As an artist she enjoys working with cast-off materials and giving new life to throwaway things. For the Chinese New Year Zodiac Art Trail, using her love for material and cultural intrigue, Jade has depicted the Rabbit in the windows of the old Capital-E building in Te Ngakau Civic Square.",
       { q: "Hi Jade lovely to see you. Let’s get down to it. Do you know what your Chinese Zodiac is?" },
       "This is quite a cool topic to bring up with people because I think there’s quite a lot of interest in Zodiac signs at the moment. But I don’t actually know mine…*",
@@ -1326,8 +1327,7 @@ const articles: Article[] = [
       "I hope that it makes people smile. I hope that kids recognise the form and it might be something cool to take pictures with.",
       { q: "Thank you Jade! It was lovely talking to you." },
       "Thank you! It was lovely to meet you. Ka kite!",
-      { h2: "John Lake — The Monkey" },
-      "Artwork: The Monkey · Location: The Seyip Association, 21 Ghuznee St",
+      { artist: "John Lake", artwork: "The Monkey", location: "The Seyip Association, 21 Ghuznee St", photo: "Monkey_John Lake.jpg" },
       "John Lake is a Wellington based photographer and documentarian who finds inspiration through social connection and following groups and their activities. In 2013 he was selected for the WARE Residency in Beijing. He spent that time following around punk bands and documenting the growing punk scene in China. Drawn to exhibiting in unconventional spaces, John’s work for the Chinese New Year Zodiac Art Trail, the Monkey, can be found in the doorway of the Seyip Association Building on Ghuznee Street.",
       { q: "Hi John. Do you know what your Zodiac is?" },
       "Year of the Tiger.",
@@ -1349,8 +1349,7 @@ const articles: Article[] = [
       "With the last year there’s been a rise of anti-Chinese sentiment and it’s been spilling into conspiracy theories; people just need to chill out. Chinese have been part of Aotearoa for hundreds of years, people need to stop seeing them as foreigners in New Zealand.",
       { q: "Thanks John!" },
       "Cheers.",
-      { h2: "Erica Sklenars — The Horse" },
-      "Artwork: The Horse · Location: Gelissimo Gelateria, Odlins Plaza",
+      { artist: "Erica Sklenars", artwork: "The Horse", location: "Gelissimo Gelateria, Odlins Plaza", photo: "Horse_Erica Sklenars.jpeg" },
       "Erica Sklenars (also known as Lady Lazer Light) is a Wellington based artist and designer. Typically found creating performance environments and subverting artistic expectation Erica’s work often traverses new media and installation. In her work for the Chinese New Year Zodiac Art Trail, the Horse, Erica drew from her own personal experience with horses and delved into the world of meme culture and teenage obsession.",
       { q: "Hi Erica, thanks for meeting with me. First question, do you know your Zodiac?" },
       "It’s the ox! It’s my year finally.",
