@@ -16,6 +16,13 @@ export function FilmBrowser() {
   const [open, setOpen] = useState<number | null>(null);
 
   const [featured, ...rest] = films;
+  if (!featured) {
+    return (
+      <section aria-label="Films" className="mx-gutter mb-[clamp(88px,11vw,168px)] border-t border-ink pt-8">
+        <p className="text-[18px] leading-[1.5] text-ink-muted">Festival films are coming soon.</p>
+      </section>
+    );
+  }
   const matches = rest.filter((film) => filter === "All" || film.type === filter);
 
   return (

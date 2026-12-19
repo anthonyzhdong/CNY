@@ -39,7 +39,7 @@ const tiers: { title: string; sponsors: Sponsor[]; grid: string; tile: string }[
       { name: "The Embassy of the People’s Republic of China", logo: "/images/brand/embassy-prc.png" },
       { name: "Confucius Institute of Victoria University of Wellington", logo: "/images/brand/confucius-institute.jpg" },
       { name: "Chinese Poll Tax Heritage Trust", logo: "/images/brand/chinese-poll-tax-heritage-trust.png" },
-      { name: "Oaks Hotels, Resorts & Suites Wellington", logo: "/images/brand/oaks-hotels.png" },
+      { name: "Oaks Hotels, Resorts & Suites Wellington", logo: "/images/brand/oaks-new.png" },
     ],
     grid: "grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4",
     tile: "aspect-video bg-white p-4 text-[15px]",

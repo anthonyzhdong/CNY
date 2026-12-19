@@ -39,8 +39,7 @@ function tilesFor(year: string) {
   return [...tileImages.slice(offset), ...tileImages.slice(0, offset)];
 }
 
-const [firstFilm, ...otherFilms] = films.slice(0, 3);
-const featuredFilms = [{ ...firstFilm, title: "Dragon dance highlights" }, ...otherFilms];
+const featuredFilms = films.slice(0, 3);
 
 export function GalleryArchive() {
   const [year, setYear] = useState(galleryYears[0]);
@@ -98,26 +97,28 @@ export function GalleryArchive() {
         </PillLink>
       </section>
 
-      <Band tone="mint">
-        <section
-          aria-label="Films"
-          className="mx-gutter mb-[clamp(88px,11vw,168px)] flex flex-col gap-8 border-t border-ink pt-10"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <h2 className="font-serif text-[clamp(32px,3.4vw,48px)]">
-              Festival <em className="text-red">films</em>
-            </h2>
-            <Link href="/gallery/films" className="border-b border-current text-[15px]">
-              All films →
-            </Link>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-7 gap-y-10">
-            {featuredFilms.map((film, index) => (
-              <FilmTile key={film.title} film={film} index={index} onPlay={() => setOpen(index)} compact />
-            ))}
-          </div>
-        </section>
-      </Band>
+      {featuredFilms.length > 0 && (
+        <Band tone="mint">
+          <section
+            aria-label="Films"
+            className="mx-gutter mb-[clamp(88px,11vw,168px)] flex flex-col gap-8 border-t border-ink pt-10"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+              <h2 className="font-serif text-[clamp(32px,3.4vw,48px)]">
+                Festival <em className="text-red">films</em>
+              </h2>
+              <Link href="/gallery/films" className="border-b border-current text-[15px]">
+                All films →
+              </Link>
+            </div>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-7 gap-y-10">
+              {featuredFilms.map((film, index) => (
+                <FilmTile key={film.title} film={film} index={index} onPlay={() => setOpen(index)} compact />
+              ))}
+            </div>
+          </section>
+        </Band>
+      )}
 
       <VideoModal
         film={open === null ? null : featuredFilms[open]}
