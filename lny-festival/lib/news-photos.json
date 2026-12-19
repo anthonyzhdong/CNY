@@ -1,4 +1,22 @@
 {
+  "a-sheep-with-a-story-t-wei": [
+    {
+      "src": "/images/news/a-sheep-with-a-story-t-wei/CNY2021-leadin-1052571-01.jpg",
+      "width": 3425,
+      "height": 2283
+    },
+    {
+      "src": "/images/news/a-sheep-with-a-story-t-wei/LNY_heroimageLow2-03.jpg",
+      "width": 5893,
+      "height": 3482
+    },
+    {
+      "src": "/images/news/a-sheep-with-a-story-t-wei/Tien Wei Hee-02.jpg",
+      "width": 3024,
+      "height": 4032,
+      "portrait": true
+    }
+  ],
   "asian-events-trust-presses-pause-2023": [
     {
       "src": "/images/news/asian-events-trust-presses-pause-2023/01-L1010342.jpg",
@@ -255,6 +273,29 @@
       "src": "/images/news/paint-wellington-red-2025/04-Arborist.jpg",
       "width": 2400,
       "height": 1600
+    }
+  ],
+  "two-days-one-city-a-world-of-celebration": [
+    {
+      "src": "/images/news/two-days-one-city-a-world-of-celebration/0K8A6047-01.jpeg",
+      "width": 853,
+      "height": 1280,
+      "portrait": true
+    },
+    {
+      "src": "/images/news/two-days-one-city-a-world-of-celebration/250216 Lunar New Year Festival Selects YL-037-04.jpeg",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "src": "/images/news/two-days-one-city-a-world-of-celebration/250216 Lunar New Year Festival Selects YL-048-03.jpeg",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "src": "/images/news/two-days-one-city-a-world-of-celebration/250216 PCC Lunar New Year Festival YL-071-02.jpeg",
+      "width": 1280,
+      "height": 853
     }
   ],
   "wellington-gallops-into-the-year-of-the-fire-horse": [
