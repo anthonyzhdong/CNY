@@ -112,6 +112,15 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
                 ))}
               </ul>
             )}
+            {event.moreInfo && (
+              <p>
+                For more information see{" "}
+                <Link href={event.moreInfo.href} className="text-red underline underline-offset-2">
+                  {event.moreInfo.label}
+                </Link>
+                .
+              </p>
+            )}
             {!event.organiser && (
               <p>
                 Performed by <strong className="font-medium">{event.performer ?? "[PERFORMING GROUP]"}</strong>.

@@ -38,6 +38,8 @@ export type Event = {
   free?: boolean;
   /** Registration page for events that ask people to register. */
   register?: string;
+  /** "For more information see …" link shown at the end of the description. */
+  moreInfo?: { label: string; href: string };
   goodToKnow?: string[];
   related?: string[];
 };
@@ -98,6 +100,7 @@ const details: Record<string, Partial<Event>> = {
       "Supported by Stonewood Group.",
       "In the event of bad weather, the fireworks will move to Saturday 27 February, 9.30pm.",
     ],
+    moreInfo: { label: "the Light up the night event listing", href: "/events/light-up-the-night" },
     related: ["light-up-the-night", "a-flock-of-fun-by-the-waterfront", "a-taste-of-asia"],
   },
   "a-taste-of-asia": {
