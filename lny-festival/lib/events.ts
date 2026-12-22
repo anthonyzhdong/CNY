@@ -28,6 +28,8 @@ export type Event = {
   imgPosition?: string;
   /** Show the whole image at its own shape on the event page (e.g. a portrait poster) instead of cropping to 16:9. */
   imgFull?: { width: number; height: number };
+  /** Hide the type chips on cards and the event page (the type still drives filtering). */
+  hideTags?: boolean;
   tags?: { label: string; colour: string }[];
   lede?: string;
   description?: string[];
@@ -89,6 +91,7 @@ const details: Record<string, Partial<Event>> = {
     ],
   },
   "fireworks-display": {
+    hideTags: true,
     lede: "A fireworks display in Wellington’s harbour to light the night sky and ward off evil spirits, making way for a new year filled with health, happiness, good luck and prosperity for all Wellingtonians.",
     description: [
       "Legend has it that fireworks were used to drive away evil in China when it was discovered that a monster who terrorised villages was afraid of the colour red and loud noises. They symbolise strength and unity as communities come together to overcome adversity and celebrate diversity, bringing prosperity, good health and happiness for the coming year.",

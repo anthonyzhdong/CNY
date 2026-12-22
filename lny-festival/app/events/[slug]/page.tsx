@@ -51,7 +51,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
         <section className="flex flex-col gap-5 px-gutter pb-8 pt-[clamp(32px,5vw,72px)]">
           <BackLink href="/events">← All events</BackLink>
           <div className="flex flex-wrap gap-2">
-            {event.types.map((type) => (
+            {(event.hideTags ? [] : event.types).map((type) => (
               <Tag key={type} className={typeColours[type]}>
                 {type}
               </Tag>
