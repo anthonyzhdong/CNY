@@ -3,7 +3,6 @@ export type NavItem = { href: string; label: string };
 // Current-page pill colour for each main nav item (DESIGN.md §4).
 export const mainNav: (NavItem & { accent: string })[] = [
   { href: "/events", label: "Events", accent: "bg-pink" },
-  { href: "/map", label: "Festival Guide", accent: "bg-mint" },
   { href: "/media", label: "News & Articles", accent: "bg-lilac" },
   { href: "/are-you-a-sheep", label: "Are you a sheep?", accent: "bg-lime" },
   { href: "/registrations", label: "Registrations", accent: "bg-pink" },
@@ -15,7 +14,6 @@ export const mainNav: (NavItem & { accent: string })[] = [
 export const footerNav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
-  { href: "/map", label: "Festival map" },
   { href: "/registrations", label: "Registrations" },
   { href: "/are-you-a-sheep", label: "Are you a sheep?" },
   { href: "/traditions", label: "Traditions" },

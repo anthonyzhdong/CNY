@@ -94,7 +94,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
               preload
             />
           )}
-          <div className="flex max-w-[680px] flex-col gap-5 text-[19px] leading-[1.6] text-ink-soft">
+          <div className="flex max-w-[680px] flex-col gap-5 text-[15px] leading-[1.6] text-ink-soft">
             <p className="text-[22px] leading-[1.45] text-ink">{event.lede ?? "[Event description]"}</p>
             {event.description?.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -103,7 +103,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
               <ul className="flex flex-col border-t border-line">
                 {event.schedule.map(({ time, what, detail }) => (
                   <li key={what} className="flex flex-wrap gap-x-6 gap-y-1 border-b border-line py-3 last:border-b-0">
-                    {time && <span className="w-[170px] flex-none font-mono text-[15px] uppercase text-red">{time}</span>}
+                    {time && <span className="w-[170px] flex-none font-mono text-[12px] uppercase text-red">{time}</span>}
                     <span className="flex min-w-0 flex-[1_1_240px] flex-col gap-1">
                       {detail ? <span className="text-ink">{what}</span> : what}
                       {detail && <span className="text-[17px] font-light leading-[1.55] text-ink-muted">{detail}</span>}
@@ -123,13 +123,13 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
               {event.organiser && (
                 <div className="flex flex-col gap-1">
                   <dt className="label text-red">Organisers</dt>
-                  <dd className="text-[19px] font-medium">{event.organiser}</dd>
+                  <dd className="text-[15px] font-medium">{event.organiser}</dd>
                 </div>
               )}
               {event.free && (
                 <div className="flex flex-col gap-1">
                   <dt className="label text-red">Entry</dt>
-                  <dd className="text-[19px] font-medium">
+                  <dd className="text-[15px] font-medium">
                     Free event{event.register && <span className="font-normal text-ink-muted">, registration required</span>}
                   </dd>
                 </div>

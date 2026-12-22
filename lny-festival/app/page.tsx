@@ -9,9 +9,9 @@ import { articleHref, featuredNews, formatDate, news } from "@/lib/news";
 
 
 const featured = [
-  { href: "/events/lion-dance", when: "[Sat 20 February· 6-9:30pm]", name: "Light up the night", src: "/images/photos/lion-dance.jpg", alt: "performances, pop-up activities, lanterns and fireworks" },
-  { href: "/events/dragon-dance", when: "[Sat 21 February· 10am - 5pm]", name: "A taste of Asia", src: "/images/photos/buns.jpg", alt: "cuisine, crafts and cultural entertainment", offset: true },
-  { href: "/events/asian-market", when: "[Sun 21 February· 11am - 4:30pm]", name: "A flock of fun by the waterfront", src: "/images/photos/dragon-dance.jpg", alt: "family activities, performances and food trucks" },
+  { href: "/events/light-up-the-night", when: "[Sat 20 February· 6-9:30pm]", name: "Light up the night", src: "/images/photos/lion-dance.jpg", alt: "performances, pop-up activities, lanterns and fireworks" },
+  { href: "/events/a-taste-of-asia", when: "[Sat 21 February· 10am - 5pm]", name: "A taste of Asia", src: "/images/photos/buns.jpg", alt: "cuisine, crafts and cultural entertainment", offset: true },
+  { href: "/events/a-flock-of-fun-by-the-waterfront", when: "[Sun 21 February· 11am - 4:30pm]", name: "A flock of fun by the waterfront", src: "/images/photos/dragon-dance.jpg", alt: "family activities, performances and food trucks" },
 ];
 
 const moments = [
