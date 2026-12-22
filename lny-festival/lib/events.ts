@@ -83,7 +83,7 @@ const details: Record<string, Partial<Event>> = {
     organiser: "Asian Events Trust",
     free: true,
     goodToKnow: [
-      "In the event of bad weather, the performances will be cancelled, and the fireworks display will move to Sunday 21 February.",
+      "In the event of bad weather, the performances will be cancelled, and the fireworks display will move to Saturday 27 February.",
     ],
   },
   "fireworks-display": {
