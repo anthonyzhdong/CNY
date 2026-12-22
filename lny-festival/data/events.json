@@ -6,9 +6,26 @@
     "name": "Light up the night",
     "summary": "Performances, pop-up activations, lanterns and fireworks",
     "place": "Wellington CBD, Frank Kitts Park & Wellington Waterfront",
-    "type": ["Performance", "Family"],
+    "type": [
+      "Performance",
+      "Family"
+    ],
     "img": "/images/photos/Light up the night.jpg",
     "alt": "Performers swing a dragon on poles in front of a crowd"
+  },
+  {
+    "period": "weekend",
+    "d": "sat",
+    "when": "Sat 20 Feb · 9.30pm",
+    "name": "Fireworks display",
+    "summary": "Waterfront fireworks to ward off evil spirits",
+    "place": "Wellington Waterfront",
+    "type": [
+      "Ceremony",
+      "Performance"
+    ],
+    "img": "/images/photos/Light up the night.jpg",
+    "alt": "A crowd gathers on Wellington’s waterfront for the festival"
   },
   {
     "period": "weekend",
@@ -17,7 +34,11 @@
     "name": "A taste of Asia",
     "summary": "Cuisine, crafts and cultural entertainment",
     "place": "TSB Arena & Shed 6",
-    "type": ["Family", "Food", "Performance"],
+    "type": [
+      "Family",
+      "Food",
+      "Performance"
+    ],
     "img": "/images/photos/A taste of Asia.jpg",
     "alt": "Dancers in costume perform on stage"
   },
@@ -28,7 +49,12 @@
     "name": "A flock of fun by the waterfront",
     "summary": "Family activities, performances and food trucks",
     "place": "Frank Kitts Park",
-    "type": ["Family", "Performance", "Food", "Workshop"],
+    "type": [
+      "Family",
+      "Performance",
+      "Food",
+      "Workshop"
+    ],
     "img": "/images/photos/A flock of fun.jpg",
     "alt": "A young dancer twirls a silk ribbon"
   },

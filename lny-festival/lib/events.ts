@@ -86,6 +86,20 @@ const details: Record<string, Partial<Event>> = {
       "In the event of bad weather, the performances will be cancelled, and the fireworks display will move to Sunday 21 February.",
     ],
   },
+  "fireworks-display": {
+    lede: "A fireworks display in Wellington’s harbour to light the night sky and ward off evil spirits, making way for a new year filled with health, happiness, good luck and prosperity for all Wellingtonians.",
+    description: [
+      "Legend has it that fireworks were used to drive away evil in China when it was discovered that a monster who terrorised villages was afraid of the colour red and loud noises. They symbolise strength and unity as communities come together to overcome adversity and celebrate diversity, bringing prosperity, good health and happiness for the coming year.",
+      "Make a night of it and head into the city for a bite to eat and enjoy pop-up activations bringing the city’s outdoor spaces to life, alongside a vibrant stage programme and food trucks in Frank Kitts Park. See the Light up the night event for the full evening programme.",
+    ],
+    organiser: "Asian Events Trust",
+    free: true,
+    goodToKnow: [
+      "Supported by Stonewood Group.",
+      "In the event of bad weather, the fireworks will move to Saturday 27 February, 9.30pm.",
+    ],
+    related: ["light-up-the-night", "a-flock-of-fun-by-the-waterfront", "a-taste-of-asia"],
+  },
   "a-taste-of-asia": {
     lede: "TSB Arena and Shed 6 come alive with food, music, art, crafts and cultural performances from across Asia.",
     description: [
