@@ -105,6 +105,15 @@ const details: Record<string, Partial<Event>> = {
     moreInfo: { label: "Light up the night event", href: "/events/light-up-the-night" },
     related: ["light-up-the-night", "a-flock-of-fun-by-the-waterfront", "a-taste-of-asia"],
   },
+  "grand-century-chinese-restaurant-new-year-banquet-and-blessings": {
+    lede: "Lunar New Year is traditionally a time for families to gather, share a meal and welcome prosperity and good fortune together.",
+    description: [
+      "Celebrate Lunar New Year around the table at the Grand Century Chinese Restaurant, where food and family reunion take centre stage.",
+      "From 6 – 28 February, enjoy a delicious Lunar New Year banquet as well as some special dishes created exclusively during New Year celebrations, alongside their much-loved yum cha menu. Capture the moment with the God of Wealth bringing wishes of good health, happiness and luck for the year ahead and enjoy a lively lion dance performance.",
+    ],
+    organiser: "Grand Century Chinese Restaurant",
+    goodToKnow: ["Bookings recommended – phone 04 801 8682 or go to www.grandcentury.co.nz"],
+  },
   "a-taste-of-asia": {
     lede: "TSB Arena and Shed 6 come alive with food, music, art, crafts and cultural performances from across Asia.",
     description: [

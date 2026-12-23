@@ -75,7 +75,20 @@
     "summary": "Late-night culture, creativity and discovery",
     "place": "Museum of New Zealand Te Papa Tongarewa",
     "type": "Workshop",
-    "img": "/images/photos/DSC_9825-4.jpeg",
-    "alt": "A child peeks out from under a red lion dance head as smiling onlookers wave flags"
+    "img": "/images/photos/Te Papa cranes.jpg",
+    "alt": "Strings of colourful origami cranes hang in a window"
+  },
+  {
+    "period": "february",
+    "when": "6–28 Feb",
+    "name": "Grand Century Chinese Restaurant – New Year Banquet and Blessings",
+    "summary": "Lunar New Year banquet, yum cha, the God of Wealth and lion dance",
+    "place": "84 Tory Street, Wellington",
+    "type": [
+      "Food",
+      "Family"
+    ],
+    "img": "/images/photos/Grand Century.jpg",
+    "alt": "The God of Wealth mascot raises its arms in a restaurant while dancers in red hold golden snakes behind"
   }
 ]

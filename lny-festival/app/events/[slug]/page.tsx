@@ -11,6 +11,25 @@ import { BackLink, PillLink, Tag } from "@/components/Pill";
 import { ShareLinks } from "@/components/ShareLinks";
 import { dayNames, events, getEvent, relatedEvents, typeColours } from "@/lib/events";
 
+/** Turn any www. or http(s):// address in a line of text into a link. */
+function linkify(text: string) {
+  return text.split(/((?:https?:\/\/|www\.)[^\s,]+[^\s,.])/).map((part, i) =>
+    i % 2 ? (
+      <a
+        key={i}
+        href={part.startsWith("www.") ? `https://${part}` : part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-red underline underline-offset-2"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function generateStaticParams() {
   return events.map(({ slug }) => ({ slug }));
 }
@@ -155,7 +174,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
                       aria-hidden="true"
                       className={`mt-2 size-2 flex-none rounded-full ${bulletColours[index % bulletColours.length]}`}
                     />
-                    {item}
+                    <span>{linkify(item)}</span>
                   </li>
                 ))}
               </ul>
