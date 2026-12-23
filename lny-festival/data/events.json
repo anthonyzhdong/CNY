@@ -90,5 +90,18 @@
     ],
     "img": "/images/photos/Grand Century.jpg",
     "alt": "The God of Wealth mascot raises its arms in a restaurant while dancers in red hold golden snakes behind"
+  },
+  {
+    "period": "february",
+    "when": "12–27 Feb",
+    "name": "Welcoming in the new year",
+    "summary": "Dragon and lion dance performances across Wellington and the region",
+    "place": "Wellington, Levin, Foxton, Kapiti",
+    "type": [
+      "Family",
+      "Performance"
+    ],
+    "img": "/images/photos/Welcoming in the new year.jpg",
+    "alt": "A golden lion dancer performs on a Wellington street as a crowd of families watches"
   }
 ]

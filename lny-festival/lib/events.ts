@@ -114,6 +114,25 @@ const details: Record<string, Partial<Event>> = {
     organiser: "Grand Century Chinese Restaurant",
     goodToKnow: ["Bookings recommended – phone 04 801 8682 or go to www.grandcentury.co.nz"],
   },
+  "welcoming-in-the-new-year": {
+    lede: "Welcome in the Lunar New Year with dragon and lion dance performances at various locations throughout Wellington’s CBD and wider region.",
+    description: [
+      "Dragon and lion dances are an important part of Lunar New Year celebrations, symbolising good fortune, prosperity and protection, while bringing energy and excitement to the start of a new year.",
+      "Join the Wellington Chinese Sports and Cultural Centre as they bring these vibrant traditions to life to welcome the Year of the Sheep – a wonderful opportunity to experience one of the most iconic and enduring artforms of Lunar New Year.",
+    ],
+    schedule: [
+      { time: "Fri 12 Feb, 6.30pm", what: "Wellington Airport", detail: "Dragon dance" },
+      { time: "Sat 13 Feb, 2pm", what: "Pak n Save, Lower Hutt", detail: "Dragon and lion dance" },
+      { time: "Sat 20 Feb, 11.30am", what: "New World, Chaffers St", detail: "Dragon and lion dance" },
+      { time: "Sat 20 Feb, 1pm", what: "Grand Century Restaurant, 84 Tory St", detail: "Lion dance" },
+      { time: "Sat 20 Feb, 1.25pm", what: "KC Café, 39a Courtenay Place", detail: "Lion dance" },
+      { time: "Sat 20 Feb, 7.30pm", what: "Glou Glou, 17a Allen St", detail: "Lion dance" },
+      { time: "Sun 21 Feb, 10.15am", what: "Queens Square", detail: "Dragon dance" },
+    ],
+    organiser: "Wellington Chinese Sports and Cultural Centre",
+    free: true,
+    goodToKnow: ["Performances are weather dependent, and dates and times are subject to change."],
+  },
   "a-taste-of-asia": {
     lede: "TSB Arena and Shed 6 come alive with food, music, art, crafts and cultural performances from across Asia.",
     description: [
